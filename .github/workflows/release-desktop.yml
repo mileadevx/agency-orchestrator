@@ -33,7 +33,7 @@ jobs:
           - os: windows-latest
             builder_flag: "--win"
             plat: win
-          - os: ubuntu-latest
+          - os: self-hosted
             builder_flag: "--linux"
             plat: linux
     runs-on: ${{ matrix.os }}
