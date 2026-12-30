@@ -34,7 +34,7 @@ permissions:
 
 jobs:
   publish:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       # 手动重跑时按 tag 检出,否则默认检出触发的 tag
       - uses: actions/checkout@v4

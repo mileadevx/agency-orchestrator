@@ -33,10 +33,10 @@ jobs:
           - os: windows-latest
             builder_flag: "--win"
             plat: win
-          - os: self-hosted
+          - os: ubuntu-latest
             builder_flag: "--linux"
             plat: linux
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
